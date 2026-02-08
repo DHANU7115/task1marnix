@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Unit Converter</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(135deg, #f8f9ff, #eef1f8);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+.box {
+    background: white;
+    padding: 35px;
+    width: 360px;
+    border-radius: 16px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+}
+
+h1 {
+    color: #2c3e50;
+    margin-bottom: 25px;
+}
+
+input, select {
+    width: 100%;
+    padding: 14px;
+    margin: 12px 0;
+    font-size: 16px;
+    border-radius: 10px;
+    border: 1px solid #ddd;
+    outline: none;
+    background: #fafafa;
+}
+
+input:focus, select:focus {
+    border-color: #4facfe;
+    box-shadow: 0 0 0 3px rgba(79, 172, 254, 0.2);
+    background: white;
+}
+
+button {
+    width: 100%;
+    padding: 14px;
+    margin-top: 18px;
+    font-size: 18px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #4facfe, #00f2fe);
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+button:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 15px rgba(79, 172, 254, 0.4);
+}
+
+#result {
+    margin-top: 22px;
+    font-size: 22px;
+    font-weight: bold;
+    color: #2c3e50;
+}
+
+
+</style>
+</head>
+
+<body>
+
+<div class="box">
+    <h1>Unit Converter</h1>
+
+    <input type="number" id="value" placeholder="Enter value">
+
+    <select id="category" onchange="loadUnits()">
+        <option value="time">Time</option>
+        <option value="length">Length</option>
+    </select>
+
+    <select id="from"></select>
+    <select id="to"></select>
+
+    <button onclick="convert()">Convert</button>
+
+    <div id="result">Result : —</div>
+</div>
+
+<script>
+const units = {
+    time: ["Seconds", "Minutes", "Hours"],
+    length: ["Meter", "Kilometer", "Centimeter"]
+};
+
+function loadUnits() {
+    let cat = category.value;
+    let from = document.getElementById("from");
+    let to = document.getElementById("to");
+
+    from.innerHTML = "";
+    to.innerHTML = "";
+
+    units[cat].forEach(u => {
+        from.innerHTML += `<option value="${u}">${u}</option>`;
+        to.innerHTML += `<option value="${u}">${u}</option>`;
+    });
+}
+
+loadUnits();
+
+function convert() {
+    let v = parseFloat(value.value);
+    let cat = category.value;
+    let from = document.getElementById("from").value;
+    let to = document.getElementById("to").value;
+
+    if (isNaN(v)) {
+        result.innerText = "Enter a number!";
+        return;
+    }
+
+    let res = v;
+
+    // TIME
+    if (cat === "time") {
+        if (from === "Hours" && to === "Seconds") res = v * 3600;
+        else if (from === "Seconds" && to === "Hours") res = v / 3600;
+        else if (from === "Minutes" && to === "Seconds") res = v * 60;
+        else if (from === "Seconds" && to === "Minutes") res = v / 60;
+        else if (from === "Hours" && to === "Minutes") res = v * 60;
+        else if (from === "Minutes" && to === "Hours") res = v / 60;
+    }
+
+    // LENGTH
+    if (cat === "length") {
+        if (from === "Meter" && to === "Kilometer") res = v / 1000;
+        else if (from === "Kilometer" && to === "Meter") res = v * 1000;
+        else if (from === "Meter" && to === "Centimeter") res = v * 100;
+        else if (from === "Centimeter" && to === "Meter") res = v / 100;
+    }
+
+    result.innerText = "Result : " + res.toFixed(3);
+}
+</script>
+
+</body>
+</html>
